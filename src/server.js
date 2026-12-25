@@ -24,9 +24,9 @@ const canUseLocalMongoFallback = !isProduction && !isRailway;
 const mongoUri =
   configuredMongoUri ||
   (canUseLocalMongoFallback ? "mongodb://127.0.0.1:27017" : "");
-const dbName = process.env.MONGODB_DB || "herapalace";
+const dbName = process.env.MONGODB_DB || "novahotels";
 const adminUsername = process.env.ADMIN_USERNAME || "admin";
-const adminPassword = process.env.ADMIN_PASSWORD || "hera@123";
+const adminPassword = process.env.ADMIN_PASSWORD || "nova@123";
 const logger = createLogger("server");
 
 const client = new MongoClient(mongoUri);
@@ -567,6 +567,53 @@ const requireAuth = async (req, res) => {
   return session;
 };
 
+const ensureNovaHotelsResort = async () => {
+  const rooms30 = Array.from({ length: 30 }, (_, index) => String(index + 1));
+  const legacyResort = await resortsCollection().findOne({ id: "the-hera-palace" });
+  const novaResort = await resortsCollection().findOne({ id: "nova-hotels" });
+
+  if (legacyResort && !novaResort) {
+    await Promise.all([
+      resortsCollection().updateOne(
+        { id: "the-hera-palace" },
+        {
+          $set: {
+            id: "nova-hotels",
+            name: "Nova Hotels",
+            shortName: "Nova Hotels",
+            rooms: rooms30,
+          },
+        },
+      ),
+      bookingsCollection().updateMany(
+        { resortId: "the-hera-palace" },
+        { $set: { resortId: "nova-hotels" } },
+      ),
+      hallBookingsCollection().updateMany(
+        { resortId: "the-hera-palace" },
+        { $set: { resortId: "nova-hotels" } },
+      ),
+    ]);
+    return;
+  }
+
+  await resortsCollection().updateOne(
+    { id: "nova-hotels" },
+    {
+      $set: {
+        name: "Nova Hotels",
+        shortName: "Nova Hotels",
+        rooms: rooms30,
+      },
+      $setOnInsert: {
+        id: "nova-hotels",
+        halls: [],
+      },
+    },
+    { upsert: true },
+  );
+};
+
 const bootstrap = async () => {
   if (!mongoUri) {
     throw new Error(
@@ -578,6 +625,7 @@ const bootstrap = async () => {
   db = client.db(dbName);
   await ensureIndexes();
   await seedDatabaseIfEmpty();
+  await ensureNovaHotelsResort();
   await migrateLegacyMetricAttribution();
 
   logger.info("Bootstrap complete", {
@@ -970,7 +1018,7 @@ logger.info("Startup config", {
 await bootstrap();
 
 server.listen(port, "0.0.0.0", () => {
-  logger.info("Rio backend listening", {
+  logger.info("Nova Hotels backend listening", {
     host: "0.0.0.0",
     port,
     dbName,
@@ -978,7 +1026,7 @@ server.listen(port, "0.0.0.0", () => {
 
   // 🔍 ADMIN CREDENTIALS DEBUG
   console.log("\n╔════════════════════════════════════════════════╗");
-  console.log("║      THE HERA PALACE - ADMIN CREDENTIALS      ║");
+  console.log("║        NOVA HOTELS - ADMIN CREDENTIALS        ║");
   console.log("╠════════════════════════════════════════════════╣");
   console.log("║ Username:", adminUsername.padEnd(36), "║");
   console.log("║ Password:", (adminPassword ? "***" + adminPassword.slice(-3) : "NOT SET").padEnd(36), "║");
