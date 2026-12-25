@@ -1,0 +1,132 @@
+{
+  "resorts": [
+    {
+      "id": "the-hera-palace",
+      "name": "The Hera Palace",
+      "shortName": "The Hera Palace",
+      "rooms": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "halls": []
+    }
+  ],
+  "bookings": [
+    {
+      "resortId": "the-hera-palace",
+      "guestName": "ffffffffff",
+      "mobile": "ffffff",
+      "checkIn": "2026-05-21",
+      "checkOut": "2026-05-21",
+      "persons": 2,
+      "roomNumber": "1",
+      "bookingType": "Wedding",
+      "price": 5000,
+      "advance": 0,
+      "paymentStatus": "Pending",
+      "notes": "",
+      "id": "0be49c4d-3146-4047-a445-ef9ce6bf529a",
+      "createdAt": "2026-05-21"
+    },
+    {
+      "id": "b1",
+      "resortId": "the-hera-palace",
+      "guestName": "Rahul Mehta",
+      "mobile": "9876543210",
+      "checkIn": "2026-05-21",
+      "checkOut": "2026-05-23",
+      "persons": 2,
+      "roomNumber": "2",
+      "bookingType": "Wedding",
+      "price": 8500,
+      "advance": 2000,
+      "paymentStatus": "Partial",
+      "notes": "Late check-in",
+      "createdAt": "2026-05-20"
+    },
+    {
+      "id": "b2",
+      "resortId": "the-hera-palace",
+      "guestName": "Priya Shah",
+      "mobile": "9000011122",
+      "checkIn": "2026-05-20",
+      "checkOut": "2026-05-22",
+      "persons": 4,
+      "roomNumber": "3",
+      "bookingType": "Resort",
+      "price": 12400,
+      "advance": 12400,
+      "paymentStatus": "Paid",
+      "createdAt": "2026-05-18"
+    },
+    {
+      "id": "b3",
+      "resortId": "the-hera-palace",
+      "guestName": "Arjun Patel",
+      "mobile": "9988776655",
+      "checkIn": "2026-05-21",
+      "checkOut": "2026-05-24",
+      "persons": 2,
+      "roomNumber": "5",
+      "bookingType": "Wedding",
+      "price": 14500,
+      "advance": 5000,
+      "paymentStatus": "Partial",
+      "createdAt": "2026-05-19"
+    },
+    {
+      "id": "b4",
+      "resortId": "the-hera-palace",
+      "guestName": "Neha Joshi",
+      "mobile": "9123456780",
+      "checkIn": "2026-05-22",
+      "checkOut": "2026-05-25",
+      "persons": 6,
+      "roomNumber": "10",
+      "bookingType": "Resort",
+      "price": 22000,
+      "advance": 0,
+      "paymentStatus": "Pending",
+      "createdAt": "2026-05-21"
+    },
+    {
+      "id": "b5",
+      "resortId": "the-hera-palace",
+      "guestName": "Vikram Singh",
+      "mobile": "9111122233",
+      "checkIn": "2026-05-18",
+      "checkOut": "2026-05-20",
+      "persons": 2,
+      "roomNumber": "8",
+      "bookingType": "Wedding",
+      "price": 9000,
+      "advance": 9000,
+      "paymentStatus": "Paid",
+      "createdAt": "2026-05-16"
+    },
+    {
+      "id": "b6",
+      "resortId": "the-hera-palace",
+      "guestName": "Aditi Rao",
+      "mobile": "9333344455",
+      "checkIn": "2026-05-23",
+      "checkOut": "2026-05-26",
+      "persons": 3,
+      "roomNumber": "4",
+      "bookingType": "Resort",
+      "price": 15600,
+      "advance": 3000,
+      "paymentStatus": "Partial",
+      "createdAt": "2026-05-21"
+    }
+  ],
+  "hallBookings": []
+}
