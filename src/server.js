@@ -646,25 +646,37 @@ const server = createServer(async (req, res) => {
     // 🏥 Health Check Endpoints
 
     // Ultra-lightweight ping for cron jobs (fastest response, no DB check)
-    if (req.method === "GET" && url.pathname === "/ping") {
+    if ((req.method === "GET" || req.method === "HEAD") && url.pathname === "/ping") {
       res.writeHead(200, {
-        "Content-Type": "text/plain",
-        "Cache-Control": "no-cache, no-store, must-revalidate"
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Access-Control-Allow-Origin": "*",
       });
-      res.end("ok");
+      res.end(req.method === "HEAD" ? "" : "ok");
       return;
     }
 
-    // Detailed health check with database status
-    if (req.method === "GET" && url.pathname === "/health") {
-      json(res, shuttingDown ? 503 : 200, {
+    // Detailed health check for cron jobs and uptime monitors
+    if (
+      (req.method === "GET" || req.method === "HEAD") &&
+      (url.pathname === "/health" || url.pathname === "/api/health" || url.pathname === "/")
+    ) {
+      const status = shuttingDown ? 503 : 200;
+      const body = JSON.stringify({
         ok: !shuttingDown,
+        status: shuttingDown ? "shutting_down" : "healthy",
+        service: "nova-hotels-backend",
         db: dbName,
         shuttingDown,
-        mongoUri: mongoUri.replace(/\/\/.*@/, "//***@"),
         timestamp: new Date().toISOString(),
-        uptime: process.uptime(),
+        uptime: Math.round(process.uptime()),
       });
+      res.writeHead(status, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Access-Control-Allow-Origin": "*",
+      });
+      res.end(req.method === "HEAD" ? "" : body);
       return;
     }
 
